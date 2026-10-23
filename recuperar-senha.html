@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recupere o acesso à sua conta FestMarket.">
+  <title>Recuperar senha | FestMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FestMarket - início">
+      <span class="brand-mark">fm</span>
+      <span>fest<span>market</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#personalizar">Personalizar</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-visual" aria-label="Celebração FestMarket">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85" alt="Decoração colorida pronta para uma comemoração">
+      <div class="auth-visual-copy">
+        <p class="eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
+        <h1>Vamos recuperar seu acesso.</h1>
+        <p>Informe o e-mail da sua conta para continuar acompanhando seus momentos especiais.</p>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="recovery-title">
+      <div class="auth-content">
+        <a class="brand" href="index.html" aria-label="FestMarket - início">
+          <span class="brand-mark">fm</span>
+          <span>fest<span>market</span></span>
+        </a>
+        <p class="eyebrow">RECUPERAÇÃO DE ACESSO</p>
+        <h2 id="recovery-title">Esqueceu sua senha?</h2>
+        <p class="auth-intro">Digite o e-mail cadastrado. Você receberá as instruções para criar uma nova senha.</p>
+        <form class="auth-form">
+          <label class="field-label" for="recovery-email">E-mail da conta</label>
+          <input id="recovery-email" type="email" placeholder="voce@email.com" autocomplete="email">
+          <button class="button button-dark recovery-submit" type="button">Enviar instruções <span>→</span></button>
+        </form>
+        <p class="auth-switch"><a href="login.html">← Voltar para entrar</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <p>Feito para celebrar o que importa.</p>
+    <div class="footer-links"><a href="index.html#catalogo">Ajuda</a><a href="index.html#catalogo">Entrega</a><a href="contato.html">Contato</a></div>
+    <p class="copyright">© 2024 FestMarket</p>
+  </footer>
+</body>
+</html>

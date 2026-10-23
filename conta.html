@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerencie seus dados e acompanhe seus pedidos FestMarket.">
+  <title>Minha conta | FestMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FestMarket - início">
+      <span class="brand-mark">fm</span>
+      <span>fest<span>market</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#personalizar">Personalizar</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <aside class="account-sidebar">
+      <div class="account-user">
+        <span class="account-avatar" aria-hidden="true">MC</span>
+        <span><strong>Marina Costa</strong><small>marina@email.com</small></span>
+      </div>
+      <nav class="account-menu" aria-label="Menu da conta">
+        <a class="active" href="#dados">Meus dados</a>
+        <a href="#pedidos">Meus pedidos</a>
+        <a href="#favoritos">Favoritos</a>
+        <a href="gerenciar-produtos.html">Gestão da parceira</a>
+        <a href="login.html">Sair da conta</a>
+      </nav>
+    </aside>
+
+    <section class="account-content">
+      <div class="account-title-row">
+        <div>
+          <p class="eyebrow">ÁREA DO CLIENTE</p>
+          <h1>Minha conta</h1>
+          <p>Olá, Marina. Aqui você encontra seus dados e pedidos.</p>
+        </div>
+        <a class="text-link" href="index.html#catalogo">Continuar comprando <span>→</span></a>
+      </div>
+
+      <section class="account-block" id="dados">
+        <h2>Dados pessoais</h2>
+        <form class="profile-form">
+          <div><label class="field-label" for="full-name">Nome completo</label><input id="full-name" type="text" value="Marina Costa"></div>
+          <div><label class="field-label" for="account-email">E-mail</label><input id="account-email" type="email" value="marina@email.com"></div>
+          <div><label class="field-label" for="phone">Telefone</label><input id="phone" type="tel" value="(11) 99999-0000"></div>
+          <div><label class="field-label" for="birthday">Data de nascimento</label><input id="birthday" type="text" placeholder="DD/MM/AAAA"></div>
+          <button class="button button-primary" type="button">Salvar alterações <span>→</span></button>
+        </form>
+      </section>
+
+      <section class="account-block" id="pedidos">
+        <h2>Pedidos recentes</h2>
+        <article class="order-row">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=160&q=80" alt="Kit de decoração colorido">
+          <div><strong>Kit decoração alegria</strong><small>Pedido #FM2048 · 18 set 2026</small></div>
+          <span class="order-status">A caminho</span>
+          <strong class="order-price">R$ 89,90</strong>
+        </article>
+        <article class="order-row">
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=160&q=80" alt="Kit de mesa posta em azul">
+          <div><strong>Kit mesa posta</strong><small>Pedido #FM1982 · 02 ago 2026</small></div>
+          <span class="order-status">Entregue</span>
+          <strong class="order-price">R$ 74,90</strong>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <p>Feito para celebrar o que importa.</p>
+    <div class="footer-links"><a href="index.html#catalogo">Ajuda</a><a href="index.html#catalogo">Entrega</a><a href="contato.html">Contato</a></div>
+    <p class="copyright">© 2024 FestMarket</p>
+  </footer>
+</body>
+</html>

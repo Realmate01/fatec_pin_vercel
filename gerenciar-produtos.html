@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Área da parceira para gerenciar produtos FestMarket.">
+  <title>Gerenciar produtos | FestMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FestMarket - início">
+      <span class="brand-mark">fm</span>
+      <span>fest<span>market</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html#inicio">Loja</a>
+      <a class="active" href="gerenciar-produtos.html">Gestão</a>
+      <a href="conta.html">Minha conta</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="conta.html" aria-label="Minha conta">♙</a>
+      <a class="cart-button" href="index.html#catalogo">Ver loja <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="account-page partner-page">
+    <aside class="account-sidebar">
+      <div class="account-user">
+        <span class="account-avatar partner-avatar" aria-hidden="true">AA</span>
+        <span><strong>Priscila Lima</strong><small>parceira@email.com</small></span>
+      </div>
+      <p class="partner-account-label">CONTA PARCEIRA</p>
+      <nav class="account-menu" aria-label="Menu da parceira">
+        <a class="active" href="gerenciar-produtos.html">Gerenciar produtos</a>
+        <a href="#novo-produto">Adicionar produto</a>
+        <a href="conta.html">Minha conta</a>
+        <a href="login.html">Sair da conta</a>
+      </nav>
+    </aside>
+
+    <section class="account-content partner-content">
+      <div class="account-title-row">
+        <div>
+          <p class="eyebrow">ÁREA DA PARCEIRA</p>
+          <h1>Gerenciar produtos</h1>
+          <p>Organize seu catálogo e mantenha suas ofertas atualizadas.</p>
+        </div>
+        <a class="button button-primary partner-new-button" href="#novo-produto">＋ Novo produto</a>
+      </div>
+
+      <div class="partner-permission-note">
+        <span aria-hidden="true">✓</span>
+        <p>Entre com sua conta e senha habituais. O acesso a esta área depende das permissões da conta parceira.</p>
+      </div>
+
+      <section class="partner-stats" aria-label="Resumo dos produtos">
+        <article><span>Produtos publicados</span><strong>12</strong><small>Visíveis na loja</small></article>
+        <article><span>Rascunhos</span><strong>03</strong><small>Aguardando publicação</small></article>
+        <article><span>Estoque baixo</span><strong>02</strong><small>Precisam de atenção</small></article>
+      </section>
+
+      <section class="partner-products account-block" aria-labelledby="products-title">
+        <div class="partner-section-heading">
+          <div><h2 id="products-title">Seus produtos</h2><p>17 itens no catálogo</p></div>
+          <label class="partner-search" for="product-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Buscar produto">
+          </label>
+        </div>
+        <div class="partner-filters" aria-label="Filtrar produtos">
+          <a class="selected" href="#products-title">Todos <span>17</span></a>
+          <a href="#products-title">Publicados <span>12</span></a>
+          <a href="#products-title">Rascunhos <span>3</span></a>
+          <a href="#products-title">Pausados <span>2</span></a>
+        </div>
+
+        <div class="partner-table-wrap">
+          <table class="partner-table">
+            <thead>
+              <tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Bolo de celebração</strong><small>Atualizado em 18 set 2026</small></span></div></td>
+                <td>Confeitaria</td><td>R$ 129,90</td><td>8 un.</td><td><span class="product-status published">Publicado</span></td>
+                <td><a class="product-action" href="#novo-produto" aria-label="Editar Bolo de celebração">Editar</a></td>
+              </tr>
+              <tr>
+                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Arco de balões</strong><small>Atualizado em 16 set 2026</small></span></div></td>
+                <td>Decoração</td><td>R$ 89,90</td><td><span class="stock-low">2 un.</span></td><td><span class="product-status published">Publicado</span></td>
+                <td><a class="product-action" href="#novo-produto" aria-label="Editar Arco de balões">Editar</a></td>
+              </tr>
+              <tr>
+                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Kit mesa posta</strong><small>Atualizado em 12 set 2026</small></span></div></td>
+                <td>Mesa posta</td><td>R$ 74,90</td><td>15 un.</td><td><span class="product-status draft">Rascunho</span></td>
+                <td><a class="product-action" href="#novo-produto" aria-label="Editar Kit mesa posta">Editar</a></td>
+              </tr>
+              <tr>
+                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Topo de bolo personalizado</strong><small>Atualizado em 08 set 2026</small></span></div></td>
+                <td>Lembrancinhas</td><td>R$ 39,90</td><td>0 un.</td><td><span class="product-status paused">Pausado</span></td>
+                <td><a class="product-action" href="#novo-produto" aria-label="Editar Topo de bolo personalizado">Editar</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="partner-create account-block" id="novo-produto" aria-labelledby="new-product-title">
+        <div class="partner-section-heading">
+          <div><p class="eyebrow">SEU CATÁLOGO</p><h2 id="new-product-title">Adicionar produto</h2></div>
+          <span class="partner-draft-label">NOVO CADASTRO</span>
+        </div>
+        <form class="partner-product-form">
+          <div class="partner-form-field">
+            <label class="field-label" for="new-product-name">Nome do produto</label>
+            <input id="new-product-name" type="text" placeholder="Ex.: Kit festa jardim">
+          </div>
+          <div class="partner-form-field">
+            <label class="field-label" for="new-product-category">Categoria</label>
+            <select id="new-product-category"><option value="">Selecione uma categoria</option><option>Decoração</option><option>Confeitaria</option><option>Lembrancinhas</option><option>Papelaria</option><option>Mesa posta</option></select>
+          </div>
+          <div class="partner-form-field">
+            <label class="field-label" for="new-product-price">Preço</label>
+            <div class="partner-price-input"><span>R$</span><input id="new-product-price" type="text" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="partner-form-field">
+            <label class="field-label" for="new-product-stock">Estoque disponível</label>
+            <input id="new-product-stock" type="number" min="0" placeholder="0">
+          </div>
+          <div class="partner-form-field partner-form-wide">
+            <label class="field-label" for="new-product-description">Descrição</label>
+            <textarea id="new-product-description" rows="4" placeholder="Descreva os detalhes, materiais e opções de personalização."></textarea>
+          </div>
+          <label class="partner-image-upload partner-form-wide" for="new-product-image">
+            <span class="upload-icon">＋</span><span><strong>Adicionar fotos do produto</strong><small>JPG ou PNG · até 10 MB por imagem</small></span>
+            <input id="new-product-image" type="file" accept="image/png,image/jpeg" multiple>
+          </label>
+          <div class="partner-form-actions partner-form-wide">
+            <button class="button button-outline" type="button">Salvar rascunho</button>
+            <button class="button button-primary" type="button">Publicar produto <span>→</span></button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <p>Feito para celebrar o que importa.</p>
+    <div class="footer-links"><a href="index.html#catalogo">Ajuda</a><a href="index.html#catalogo">Entrega</a><a href="conta.html">Minha conta</a></div>
+    <p class="copyright">© 2024 FestMarket</p>
+  </footer>
+</body>
+</html>
