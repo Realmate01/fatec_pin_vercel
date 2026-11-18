@@ -36,7 +36,22 @@
           aria-label="Buscar produtos"
           >⌕</a
         >
-        <a class="icon-button" href="login.html" aria-label="Minha conta">♙</a>
+        <a class="account-button" href="login.html">
+          <svg
+            class="account-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"
+            />
+          </svg>
+          <span>Minha Conta</span>
+        </a>
         <a
           class="cart-button"
           href="carrinho.html"
@@ -209,9 +224,6 @@
             Escolha um produto, conte para a gente o que imaginou e deixe a
             magia acontecer.
           </p>
-          <a class="text-link light-link" href="#conta"
-            >Já tenho uma conta <span>→</span></a
-          >
         </div>
         <form class="customize-form">
           <div class="step-indicator">
@@ -269,6 +281,9 @@
           <button class="button button-light" type="submit">
             Continuar criação <span>→</span>
           </button>
+          <a class="text-link light-link" href="login.html">
+            Já tenho uma conta <span>→</span>
+          </a>
         </form>
       </section>
 
@@ -327,8 +342,7 @@
 
     <footer class="site-footer">
       <a class="brand" href="#inicio"
-        ><span class="brand-mark">fm</span
-        ><span>fest<span>market</span></span>
+        ><span class="brand-mark">fm</span><span>fest<span>market</span></span>
       </a>
       <p>Feito para celebrar o que importa.</p>
       <div class="footer-links">

@@ -149,6 +149,31 @@ button {
   font-size: 12px;
   font-weight: 600;
 }
+.account-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+.account-button:hover {
+  border-color: var(--sage);
+  background: var(--mint);
+}
+.account-icon {
+  color: var(--coral);
+}
 .cart-button span {
   display: inline-grid;
   place-items: center;
