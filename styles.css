@@ -1731,6 +1731,69 @@ h2 em {
   color: #687873;
   font-size: 13px;
 }
+.faq-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 54px 32px 0;
+}
+.faq-content > .eyebrow {
+  margin-bottom: 8px;
+}
+.faq-content h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: 30px;
+}
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+.faq-list summary {
+  position: relative;
+  padding: 20px 36px 20px 0;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  position: absolute;
+  top: 17px;
+  right: 4px;
+  color: var(--coral);
+  content: "+";
+  font-size: 21px;
+  font-weight: 400;
+}
+.faq-list details[open] summary::after {
+  content: "−";
+}
+.faq-list details p {
+  max-width: 720px;
+  margin: -4px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.faq-list details a {
+  color: var(--coral);
+  text-decoration: underline;
+}
+.faq-contact {
+  margin-top: 38px;
+  padding: 25px;
+  background: var(--cream);
+  text-align: center;
+}
+.faq-contact p {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
 .contact-spark {
   position: absolute;
   top: 29px;
@@ -2083,6 +2146,15 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 34px;
     padding: 43px 21px 0;
+  }
+  .faq-content {
+    padding: 38px 21px 0;
+  }
+  .faq-content h2 {
+    font-size: 26px;
+  }
+  .faq-list summary {
+    font-size: 13px;
   }
   .contact-details h2 {
     font-size: 29px;
