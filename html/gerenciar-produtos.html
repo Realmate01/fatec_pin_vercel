@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../scripts/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,33 +17,38 @@
       <span class="brand-mark">fm</span>
       <span>fest<span>market</span></span>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html#inicio">Loja</a>
-      <a class="active" href="gerenciar-produtos.html">Gestão</a>
-      <a href="conta.html">Minha conta</a>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="index.html#personalizar">Personalizar</a>
+      <a href="portfolio-parceira.html">Parceiros</a>
+      <a href="faq.html">Ajuda</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-button" href="conta.html" aria-label="Minha conta">
+      <a class="icon-button search-button" href="catalogo.html#busca" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></a>
+      <a class="account-button" href="login.html" data-account-link>
         <svg class="account-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
         </svg>
+        <span>Minha Conta</span>
       </a>
-      <a class="cart-button" href="index.html#catalogo">Ver loja <span>↗</span></a>
+      <a class="cart-button" href="carrinho.html" aria-label="Sacola com 2 itens">Sacola <span data-cart-count>2</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
     </div>
   </header>
 
-  <main class="account-page partner-page">
+  <main class="account-page partner-page" data-partner-page>
     <aside class="account-sidebar">
       <div class="account-user">
-        <span class="account-avatar partner-avatar" aria-hidden="true">AA</span>
+        <span class="account-avatar partner-avatar" aria-hidden="true">PL</span>
         <span><strong>Priscila Lima</strong><small>parceira@email.com</small></span>
       </div>
       <p class="partner-account-label">CONTA PARCEIRA</p>
       <nav class="account-menu" aria-label="Menu da parceira">
-        <a class="active" href="gerenciar-produtos.html">Gerenciar produtos</a>
+        <a class="active" href="gerenciar-produtos.html" aria-current="page">Gerenciar produtos</a>
         <a href="#novo-produto">Adicionar produto</a>
         <a href="conta.html">Minha conta</a>
-        <a href="login.html">Sair da conta</a>
+        <a href="login.html" data-logout>Sair da conta</a>
       </nav>
     </aside>
 
@@ -62,24 +68,24 @@
       </div>
 
       <section class="partner-stats" aria-label="Resumo dos produtos">
-        <article><span>Produtos publicados</span><strong>12</strong><small>Visíveis na loja</small></article>
-        <article><span>Rascunhos</span><strong>03</strong><small>Aguardando publicação</small></article>
-        <article><span>Estoque baixo</span><strong>02</strong><small>Precisam de atenção</small></article>
+        <article><span>Produtos publicados</span><strong data-stat="published">02</strong><small>Visíveis na loja</small></article>
+        <article><span>Rascunhos</span><strong data-stat="draft">01</strong><small>Aguardando publicação</small></article>
+        <article><span>Estoque baixo</span><strong data-stat="low">02</strong><small>Até 3 unidades</small></article>
       </section>
 
       <section class="partner-products account-block" aria-labelledby="products-title">
         <div class="partner-section-heading">
-          <div><h2 id="products-title">Seus produtos</h2><p>17 itens no catálogo</p></div>
+          <div><h2 id="products-title">Seus produtos</h2><p data-products-total>4 itens no catálogo</p></div>
           <label class="partner-search" for="product-search">
             <span aria-hidden="true">⌕</span>
             <input id="product-search" type="search" placeholder="Buscar produto">
           </label>
         </div>
-        <div class="partner-filters" aria-label="Filtrar produtos">
-          <a class="selected" href="#products-title">Todos <span>17</span></a>
-          <a href="#products-title">Publicados <span>12</span></a>
-          <a href="#products-title">Rascunhos <span>3</span></a>
-          <a href="#products-title">Pausados <span>2</span></a>
+        <div class="partner-filters" role="group" aria-label="Filtrar produtos">
+          <button class="selected" type="button" data-status-filter="all" aria-pressed="true">Todos <span>4</span></button>
+          <button type="button" data-status-filter="published" aria-pressed="false">Publicados <span>2</span></button>
+          <button type="button" data-status-filter="draft" aria-pressed="false">Rascunhos <span>1</span></button>
+          <button type="button" data-status-filter="paused" aria-pressed="false">Pausados <span>1</span></button>
         </div>
 
         <div class="partner-table-wrap">
@@ -87,26 +93,10 @@
             <thead>
               <tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr>
             </thead>
-            <tbody>
+            <tbody data-partner-rows>
               <tr>
-                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Bolo de celebração</strong><small>Atualizado em 18 set 2026</small></span></div></td>
-                <td>Confeitaria</td><td>R$ 129,90</td><td>8 un.</td><td><span class="product-status published">Publicado</span></td>
-                <td><a class="product-action" href="#novo-produto" aria-label="Editar Bolo de celebração">Editar</a></td>
-              </tr>
-              <tr>
-                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Arco de balões</strong><small>Atualizado em 16 set 2026</small></span></div></td>
-                <td>Decoração</td><td>R$ 89,90</td><td><span class="stock-low">2 un.</span></td><td><span class="product-status published">Publicado</span></td>
-                <td><a class="product-action" href="#novo-produto" aria-label="Editar Arco de balões">Editar</a></td>
-              </tr>
-              <tr>
-                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Kit mesa posta</strong><small>Atualizado em 12 set 2026</small></span></div></td>
-                <td>Mesa posta</td><td>R$ 74,90</td><td>15 un.</td><td><span class="product-status draft">Rascunho</span></td>
-                <td><a class="product-action" href="#novo-produto" aria-label="Editar Kit mesa posta">Editar</a></td>
-              </tr>
-              <tr>
-                <td><div class="partner-product"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=120&q=80" alt=""><span><strong>Topo de bolo personalizado</strong><small>Atualizado em 08 set 2026</small></span></div></td>
-                <td>Lembrancinhas</td><td>R$ 39,90</td><td>0 un.</td><td><span class="product-status paused">Pausado</span></td>
-                <td><a class="product-action" href="#novo-produto" aria-label="Editar Topo de bolo personalizado">Editar</a></td>
+                <td><div class="partner-product"><img src="../images/bolo-colorido.jpg" alt=""><span><strong>Bolo de celebração</strong><small>Atualizado em 18 set 2026</small></span></div></td>
+                <td>Confeitaria</td><td>R$ 129,90</td><td>8 un.</td><td><span class="product-status published">Publicado</span></td><td></td>
               </tr>
             </tbody>
           </table>
@@ -116,24 +106,24 @@
       <section class="partner-create account-block" id="novo-produto" aria-labelledby="new-product-title">
         <div class="partner-section-heading">
           <div><p class="eyebrow">SEU CATÁLOGO</p><h2 id="new-product-title">Adicionar produto</h2></div>
-          <span class="partner-draft-label">NOVO CADASTRO</span>
+          <span class="partner-draft-label" data-form-mode>NOVO CADASTRO</span>
         </div>
-        <form class="partner-product-form">
+        <form class="partner-product-form" data-partner-form novalidate>
           <div class="partner-form-field">
             <label class="field-label" for="new-product-name">Nome do produto</label>
-            <input id="new-product-name" type="text" placeholder="Ex.: Kit festa jardim">
+            <input id="new-product-name" type="text" placeholder="Ex.: Kit festa jardim" required data-error="Dê um nome para o produto.">
           </div>
           <div class="partner-form-field">
             <label class="field-label" for="new-product-category">Categoria</label>
-            <select id="new-product-category"><option value="">Selecione uma categoria</option><option>Decoração</option><option>Confeitaria</option><option>Lembrancinhas</option><option>Papelaria</option><option>Mesa posta</option></select>
+            <select id="new-product-category" data-error="Escolha uma categoria para publicar."><option value="">Selecione uma categoria</option><option>Decoração</option><option>Confeitaria</option><option>Lembrancinhas</option><option>Papelaria</option><option>Mesa posta</option></select>
           </div>
           <div class="partner-form-field">
             <label class="field-label" for="new-product-price">Preço</label>
-            <div class="partner-price-input"><span>R$</span><input id="new-product-price" type="text" inputmode="decimal" placeholder="0,00"></div>
+            <div class="partner-price-input"><span>R$</span><input id="new-product-price" type="text" inputmode="decimal" placeholder="0,00" data-money data-error="Informe um preço maior que zero para publicar."></div>
           </div>
           <div class="partner-form-field">
             <label class="field-label" for="new-product-stock">Estoque disponível</label>
-            <input id="new-product-stock" type="number" min="0" placeholder="0">
+            <input id="new-product-stock" type="number" min="0" placeholder="0" data-error="Informe o estoque disponível (0 ou mais).">
           </div>
           <div class="partner-form-field partner-form-wide">
             <label class="field-label" for="new-product-description">Descrição</label>
@@ -143,9 +133,11 @@
             <span class="upload-icon">＋</span><span><strong>Adicionar fotos do produto</strong><small>JPG ou PNG · até 10 MB por imagem</small></span>
             <input id="new-product-image" type="file" accept="image/png,image/jpeg" multiple>
           </label>
+          <p class="form-error partner-form-wide" data-form-error role="alert"></p>
           <div class="partner-form-actions partner-form-wide">
-            <button class="button button-outline" type="button">Salvar rascunho</button>
-            <button class="button button-primary" type="button">Publicar produto <span>→</span></button>
+            <button class="button button-outline" type="button" data-cancel-edit hidden>Cancelar edição</button>
+            <button class="button button-outline" type="button" data-save-status="draft">Salvar rascunho</button>
+            <button class="button button-primary" type="button" data-save-status="published">Publicar produto <span aria-hidden="true">→</span></button>
           </div>
         </form>
       </section>
@@ -153,10 +145,10 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <a class="brand" href="index.html" aria-label="FestMarket - início"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
     <p>Feito para celebrar o que importa.</p>
-    <div class="footer-links"><a href="faq.html">Ajuda</a><a href="conta.html">Minha conta</a></div>
-    <p class="copyright">© 2024 FestMarket</p>
+    <nav class="footer-links" aria-label="Links do rodapé"><a href="catalogo.html">Catálogo</a><a href="portfolio-parceira.html">Parceiros</a><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></nav>
+    <p class="copyright">© 2026 FestMarket</p>
   </footer>
 </body>
 </html>

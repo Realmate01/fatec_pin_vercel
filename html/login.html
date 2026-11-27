@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../scripts/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,19 +17,29 @@
       <span class="brand-mark">fm</span>
       <span>fest<span>market</span></span>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html#inicio">Início</a>
-      <a href="index.html#catalogo">Catálogo</a>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
       <a href="index.html#personalizar">Personalizar</a>
+      <a href="portfolio-parceira.html">Parceiros</a>
+      <a href="faq.html">Ajuda</a>
     </nav>
     <div class="header-actions">
-      <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+      <a class="icon-button search-button" href="catalogo.html#busca" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></a>
+      <a class="account-button" href="login.html" data-account-link>
+        <svg class="account-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </svg>
+        <span>Minha Conta</span>
+      </a>
+      <a class="cart-button" href="carrinho.html" aria-label="Sacola com 2 itens">Sacola <span data-cart-count>2</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
     </div>
   </header>
 
   <main class="auth-page">
     <section class="auth-visual" aria-label="Celebração FestMarket">
-      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85" alt="Decoração colorida pronta para uma comemoração">
+      <img src="../images/baloes-coloridos.jpg" alt="Decoração colorida pronta para uma comemoração">
       <div class="auth-visual-copy">
         <p class="eyebrow">BEM-VINDO DE VOLTA</p>
         <h1>Seu próximo momento começa aqui.</h1>
@@ -45,34 +56,51 @@
         <p class="eyebrow">SUA CONTA FESTMARKET</p>
         <h2 id="login-title">Que bom ter você por aqui.</h2>
         <p class="auth-intro">Acesse sua conta para acompanhar tudo de perto.</p>
-        <form class="auth-form">
+        <form class="auth-form" data-login-form novalidate>
           <label class="field-label" for="email">E-mail</label>
-          <input id="email" type="email" placeholder="voce@email.com" autocomplete="email">
+          <input id="email" type="email" placeholder="voce@email.com" autocomplete="email" required data-error="Informe um e-mail válido.">
           <label class="field-label" for="password">Senha</label>
-          <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+          <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required data-error="Digite sua senha.">
           <div class="form-options">
-            <label><input type="checkbox"> Lembrar de mim</label>
+            <label><input id="remember" type="checkbox"> Lembrar de mim</label>
             <a href="recuperar-senha.html">Esqueci minha senha</a>
           </div>
-          <button class="button button-dark" type="button">Entrar <span>→</span></button>
+          <p class="form-error" data-form-error role="alert"></p>
+          <button class="button button-dark" type="submit">Entrar <span aria-hidden="true">→</span></button>
         </form>
         <div class="auth-divider">ou continue com</div>
-        <button class="social-button" type="button">G  &nbsp; Continuar com Google</button>
-        <p class="auth-switch">Ainda não tem conta? <a href="conta.html">Criar uma conta</a></p>
+        <button class="social-button" type="button" data-google-login><b aria-hidden="true">G</b> Continuar com Google</button>
+        <p class="auth-switch">Ainda não tem conta? <button class="link-button" type="button" data-signup-toggle aria-expanded="false" aria-controls="cadastro">Criar uma conta</button></p>
+
+        <section class="signup-block" id="cadastro" aria-labelledby="signup-title" hidden>
+          <p class="eyebrow">NOVA CONTA</p>
+          <h3 id="signup-title">Crie sua conta FestMarket.</h3>
+          <form class="auth-form" data-signup-form novalidate>
+            <label class="field-label" for="signup-name">Nome completo</label>
+            <input id="signup-name" type="text" placeholder="Como podemos te chamar?" autocomplete="name" required data-error="Informe seu nome.">
+            <label class="field-label" for="signup-email">E-mail</label>
+            <input id="signup-email" type="email" placeholder="voce@email.com" autocomplete="email" required data-error="Informe um e-mail válido.">
+            <label class="field-label" for="signup-password">Senha</label>
+            <input id="signup-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" minlength="6" required data-error="A senha precisa ter pelo menos 6 caracteres.">
+            <p class="form-error" data-form-error role="alert"></p>
+            <button class="button button-primary" type="submit">Criar minha conta <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
         <div class="partner-access">
           <strong>Você é parceira?</strong>
           <p>Acesse com sua conta habitual. As permissões atribuídas à conta liberam as ferramentas de gestão.</p>
-          <a href="gerenciar-produtos.html">Conhecer a gestão de produtos <span>→</span></a>
+          <a href="gerenciar-produtos.html">Conhecer a gestão de produtos <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <a class="brand" href="index.html" aria-label="FestMarket - início"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
     <p>Feito para celebrar o que importa.</p>
-    <div class="footer-links"><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></div>
-    <p class="copyright">© 2024 FestMarket</p>
+    <nav class="footer-links" aria-label="Links do rodapé"><a href="catalogo.html">Catálogo</a><a href="portfolio-parceira.html">Parceiros</a><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></nav>
+    <p class="copyright">© 2026 FestMarket</p>
   </footer>
 </body>
 </html>

@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../scripts/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,19 +17,29 @@
       <span class="brand-mark">fm</span>
       <span>fest<span>market</span></span>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html#inicio">Início</a>
-      <a href="index.html#catalogo">Catálogo</a>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
       <a href="index.html#personalizar">Personalizar</a>
+      <a href="portfolio-parceira.html">Parceiros</a>
+      <a href="faq.html">Ajuda</a>
     </nav>
     <div class="header-actions">
-      <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+      <a class="icon-button search-button" href="catalogo.html#busca" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></a>
+      <a class="account-button" href="login.html" data-account-link>
+        <svg class="account-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </svg>
+        <span>Minha Conta</span>
+      </a>
+      <a class="cart-button" href="carrinho.html" aria-label="Sacola com 2 itens">Sacola <span data-cart-count>2</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
     </div>
   </header>
 
   <main class="auth-page">
     <section class="auth-visual" aria-label="Celebração FestMarket">
-      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85" alt="Decoração colorida pronta para uma comemoração">
+      <img src="../images/baloes-coloridos.jpg" alt="Decoração colorida pronta para uma comemoração">
       <div class="auth-visual-copy">
         <p class="eyebrow">ESTAMOS AQUI PARA AJUDAR</p>
         <h1>Vamos recuperar seu acesso.</h1>
@@ -45,10 +56,15 @@
         <p class="eyebrow">RECUPERAÇÃO DE ACESSO</p>
         <h2 id="recovery-title">Esqueceu sua senha?</h2>
         <p class="auth-intro">Digite o e-mail cadastrado. Você receberá as instruções para criar uma nova senha.</p>
-        <form class="auth-form">
+        <div class="form-success" data-form-success role="status" hidden>
+          <span aria-hidden="true">✓</span>
+          <p><strong>Instruções enviadas!</strong> Se existir uma conta para <strong data-success-email></strong>, você vai receber um e-mail com o link para criar uma nova senha.</p>
+        </div>
+        <form class="auth-form" data-recovery-form novalidate>
           <label class="field-label" for="recovery-email">E-mail da conta</label>
-          <input id="recovery-email" type="email" placeholder="voce@email.com" autocomplete="email">
-          <button class="button button-dark recovery-submit" type="button">Enviar instruções <span>→</span></button>
+          <input id="recovery-email" type="email" placeholder="voce@email.com" autocomplete="email" required data-error="Informe um e-mail válido.">
+          <p class="form-error" data-form-error role="alert"></p>
+          <button class="button button-dark recovery-submit" type="submit">Enviar instruções <span aria-hidden="true">→</span></button>
         </form>
         <p class="auth-switch"><a href="login.html">← Voltar para entrar</a></p>
       </div>
@@ -56,10 +72,10 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <a class="brand" href="index.html" aria-label="FestMarket - início"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
     <p>Feito para celebrar o que importa.</p>
-    <div class="footer-links"><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></div>
-    <p class="copyright">© 2024 FestMarket</p>
+    <nav class="footer-links" aria-label="Links do rodapé"><a href="catalogo.html">Catálogo</a><a href="portfolio-parceira.html">Parceiros</a><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></nav>
+    <p class="copyright">© 2026 FestMarket</p>
   </footer>
 </body>
 </html>

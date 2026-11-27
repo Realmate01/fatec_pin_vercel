@@ -14,7 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../scripts/script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -22,18 +23,23 @@
         <span class="brand-mark">fm</span>
         <span>fest<span>market</span></span>
       </a>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="index.html#inicio">Início</a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
         <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#personalizar">Personalizar</a>
         <a href="portfolio-parceira.html">Parceiros</a>
+        <a class="active" href="faq.html" aria-current="page">Ajuda</a>
       </nav>
       <div class="header-actions">
-        <a class="icon-button" href="conta.html" aria-label="Minha conta">
+        <a class="icon-button search-button" href="catalogo.html#busca" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></a>
+        <a class="account-button" href="login.html" data-account-link>
           <svg class="account-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
           </svg>
+          <span>Minha Conta</span>
         </a>
-        <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+        <a class="cart-button" href="carrinho.html" aria-label="Sacola com 2 itens">Sacola <span data-cart-count>2</span></a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -48,37 +54,38 @@
         <p class="eyebrow">TIRE SUAS DÚVIDAS</p>
         <h2 id="faq-title">Como podemos ajudar?</h2>
         <div class="faq-list">
-          <details>
+          <details name="faq">
             <summary>Como faço para personalizar um produto?</summary>
             <p>
-              Acesse o catálogo, escolha o produto desejado e siga as opções de
-              personalização disponíveis na página do item.
+              Use o formulário <a href="index.html#personalizar">Crie algo só seu</a>
+              na página inicial: escolha o produto, conte os detalhes da festa e
+              revise tudo antes de levar para a sacola.
             </p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Como sei o valor do frete e o prazo de entrega?</summary>
             <p>
-              Informe seu endereço durante a finalização do pedido para
-              consultar as opções de frete, os valores e a previsão de entrega
-              disponíveis para sua região.
+              O valor do frete aparece no resumo da <a href="carrinho.html">sacola</a>.
+              Pedidos a partir de R$ 150,00 têm frete grátis. A previsão de
+              entrega é informada na finalização do pedido.
             </p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Como acompanho meu pedido?</summary>
             <p>
-              Entre em contato com a equipe pelo canal de atendimento e informe
-              os dados usados na compra para receber ajuda com o status do
-              pedido.
+              Entre na sua conta e acesse <a href="conta.html#pedidos">Meus pedidos</a>
+              para ver o status de cada compra. Se precisar de ajuda, fale com a
+              equipe informando o número do pedido.
             </p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Quais formas de pagamento são aceitas?</summary>
             <p>
               As formas de pagamento disponíveis são apresentadas durante a
               finalização da compra.
             </p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Posso alterar ou cancelar um pedido?</summary>
             <p>
               Entre em contato com a equipe o quanto antes, informando o número
@@ -86,7 +93,7 @@
               do andamento da produção e do envio.
             </p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Como falo com a equipe FestMarket?</summary>
             <p>
               Você pode enviar sua dúvida pela
@@ -97,22 +104,15 @@
         </div>
         <aside class="faq-contact">
           <p>Não encontrou o que procurava? Fale com a gente.</p>
-          <a class="button button-primary" href="contato.html"
-            >Ir para contato <span>→</span></a
-          >
+          <a class="button button-primary" href="contato.html">Ir para contato <span aria-hidden="true">→</span></a>
         </aside>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">fm</span><span>fest<span>market</span></span>
-      </a>
+      <a class="brand" href="index.html" aria-label="FestMarket - início"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
       <p>Feito para celebrar o que importa.</p>
-      <div class="footer-links">
-        <a href="faq.html">Ajuda</a><a href="catalogo.html">Catálogo</a>
-        <a href="contato.html">Contato</a>
-      </div>
+      <nav class="footer-links" aria-label="Links do rodapé"><a href="catalogo.html">Catálogo</a><a href="portfolio-parceira.html">Parceiros</a><a href="faq.html" aria-current="page">Ajuda</a><a href="contato.html">Contato</a></nav>
       <p class="copyright">© 2026 FestMarket</p>
     </footer>
   </body>

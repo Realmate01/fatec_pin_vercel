@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../scripts/script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,18 +17,23 @@
       <span class="brand-mark">fm</span>
       <span>fest<span>market</span></span>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html#inicio">Início</a>
+    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
       <a href="catalogo.html">Catálogo</a>
+      <a href="index.html#personalizar">Personalizar</a>
       <a href="portfolio-parceira.html">Parceiros</a>
+      <a href="faq.html">Ajuda</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-button" href="conta.html" aria-label="Minha conta">
+      <a class="icon-button search-button" href="catalogo.html#busca" aria-label="Buscar produtos"><span aria-hidden="true">⌕</span></a>
+      <a class="account-button" href="login.html" data-account-link>
         <svg class="account-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
         </svg>
+        <span>Minha Conta</span>
       </a>
-      <a class="cart-button" href="carrinho.html">Sacola <span>2</span></a>
+      <a class="cart-button" href="carrinho.html" aria-label="Sacola com 2 itens">Sacola <span data-cart-count>2</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -45,23 +51,23 @@
         <h2 id="contact-details-title">Como podemos<br>ajudar?</h2>
         <p class="contact-details-intro">Escolha o canal que preferir. Vai ser um prazer falar com você.</p>
 
-        <article class="contact-method">
+        <a class="contact-method" href="mailto:oi@festmarket.com.br">
           <span class="contact-method-icon" aria-hidden="true">✉</span>
           <div><small>MANDE UM E-MAIL</small><strong>oi@festmarket.com.br</strong><p>Respondemos em até 1 dia útil</p></div>
-        </article>
+        </a>
         <article class="contact-method">
           <span class="contact-method-icon" aria-hidden="true">⌕</span>
           <div><small>ATENDIMENTO</small><strong>Segunda a sexta</strong><p>Das 9h às 18h · horário de Brasília</p></div>
         </article>
-        <article class="contact-method">
+        <a class="contact-method" href="faq.html">
           <span class="contact-method-icon" aria-hidden="true">♡</span>
           <div><small>PRECISA DE UMA RESPOSTA RÁPIDA?</small><strong>Confira as dúvidas frequentes</strong><p>Entrega, pedidos e personalização</p></div>
-        </article>
+        </a>
 
         <aside class="contact-instagram" id="instagram">
           <div class="instagram-icon" aria-hidden="true">◎</div>
           <div><small>POR LÁ TAMBÉM TEM CELEBRAÇÃO</small><strong>Encontre a gente no Instagram</strong><p>Inspirações, novidades e momentos especiais.</p></div>
-          <span class="instagram-handle">@festmarket</span>
+          <a class="instagram-handle" href="https://www.instagram.com/festmarket" target="_blank" rel="noopener noreferrer">@festmarket <span aria-hidden="true">↗</span></a>
         </aside>
       </section>
 
@@ -69,16 +75,21 @@
         <p class="eyebrow">ENVIE SUA MENSAGEM</p>
         <h2 id="contact-form-title">Conta pra gente.</h2>
         <p>Preencha os campos abaixo e retornaremos assim que possível.</p>
-        <form class="contact-form">
+        <div class="form-success" data-form-success role="status" hidden>
+          <span aria-hidden="true">✓</span>
+          <p><strong>Mensagem enviada, <span data-success-name></span>!</strong> Recebemos seu contato e vamos responder em até 1 dia útil no e-mail informado.</p>
+        </div>
+        <form class="contact-form" data-contact-form novalidate>
           <div class="contact-field-row">
-            <div><label class="field-label" for="contact-name">Seu nome</label><input id="contact-name" type="text" placeholder="Como podemos te chamar?"></div>
-            <div><label class="field-label" for="contact-email">Seu e-mail</label><input id="contact-email" type="email" placeholder="voce@email.com"></div>
+            <div><label class="field-label" for="contact-name">Seu nome</label><input id="contact-name" type="text" placeholder="Como podemos te chamar?" autocomplete="name" required data-error="Conta pra gente como podemos te chamar."></div>
+            <div><label class="field-label" for="contact-email">Seu e-mail</label><input id="contact-email" type="email" placeholder="voce@email.com" autocomplete="email" required data-error="Informe um e-mail válido para a resposta."></div>
           </div>
           <label class="field-label" for="contact-topic">Assunto</label>
-          <select id="contact-topic"><option value="">Escolha um assunto</option><option>Tenho uma dúvida sobre meu pedido</option><option>Preciso de ajuda com um produto</option><option>Quero ser uma pessoa parceira</option><option>Outro assunto</option></select>
+          <select id="contact-topic" required data-error="Escolha um assunto."><option value="">Escolha um assunto</option><option>Tenho uma dúvida sobre meu pedido</option><option>Preciso de ajuda com um produto</option><option>Quero ser uma pessoa parceira</option><option>Outro assunto</option></select>
           <label class="field-label" for="contact-message">Sua mensagem</label>
-          <textarea id="contact-message" rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
-          <button class="button button-primary" type="button">Enviar mensagem <span>→</span></button>
+          <textarea id="contact-message" rows="5" placeholder="Escreva sua mensagem aqui..." required minlength="10" data-error="Escreva uma mensagem com pelo menos 10 caracteres."></textarea>
+          <p class="form-error" data-form-error role="alert"></p>
+          <button class="button button-primary" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
           <small class="contact-privacy">Ao enviar, seus dados serão usados apenas para responder sua mensagem.</small>
         </form>
       </section>
@@ -86,9 +97,9 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
+    <a class="brand" href="index.html" aria-label="FestMarket - início"><span class="brand-mark">fm</span><span>fest<span>market</span></span></a>
     <p>Feito para celebrar o que importa.</p>
-    <div class="footer-links"><a href="catalogo.html">Catálogo</a><a href="faq.html">Ajuda</a><a href="contato.html">Contato</a></div>
+    <nav class="footer-links" aria-label="Links do rodapé"><a href="catalogo.html">Catálogo</a><a href="portfolio-parceira.html">Parceiros</a><a href="faq.html">Ajuda</a><a href="contato.html" aria-current="page">Contato</a></nav>
     <p class="copyright">© 2026 FestMarket</p>
   </footer>
 </body>
