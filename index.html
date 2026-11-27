@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FestMarket</title>
+    <!-- As páginas do site ficam na pasta /html; este arquivo só redireciona para a página inicial. -->
+    <meta http-equiv="refresh" content="0; url=html/index.html" />
+    <link rel="canonical" href="html/index.html" />
+    <script>
+      window.location.replace("html/index.html" + window.location.search + window.location.hash);
+    </script>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        color: #27302f;
+        background: #f9f7f2;
+        font-family: "DM Sans", sans-serif;
+      }
+      a {
+        color: #ed7966;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Carregando a FestMarket… <a href="html/index.html">Abrir o site</a></p>
+  </body>
+</html>
