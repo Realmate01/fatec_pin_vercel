@@ -14,8 +14,8 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  // Todas as imagens do site ficam na pasta /images (as páginas ficam em /html).
-  const localImage = (file) => `../images/${file}`;
+  // Todas as imagens do site ficam na pasta /assets/img.
+  const localImage = (file) => `assets/img/${file}`;
 
   // Dados salvos antes das imagens serem locais ainda apontam para o Unsplash;
   // estas regras trocam esses endereços pelos arquivos da pasta /images.
@@ -36,8 +36,8 @@
       .replace(/https:\/\/(?:images|plus)\.unsplash\.com\/((?:premium_)?photo-[\w-]+)\?[^"]*/g, (url, id) =>
         LEGACY_IMAGES[id] ? localImage(LEGACY_IMAGES[id]) : url,
       )
-      // Caminhos salvos quando as páginas ainda ficavam na raiz do projeto.
-      .replace(/"images\//g, '"../images/');
+      // Caminhos salvos em versões anteriores da estrutura de pastas.
+      .replace(/"(?:\.\.\/)?images\//g, '"assets/img/');
 
   // Guarda os dados no localStorage; se ele estiver bloqueado, usa a memória.
   const memory = {};
@@ -1246,20 +1246,40 @@
   function initContact() {
     const form = $("[data-contact-form]");
     if (!form) return;
-    const success = $("[data-form-success]");
     const user = currentUser();
     if (user) {
       $("#contact-name", form).value = user.name;
       $("#contact-email", form).value = user.email;
     }
+    // Após o envio, a pessoa volta para a página inicial e vê a confirmação lá.
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!validate(form)) return;
-      $("[data-success-name]", success).textContent = firstName($("#contact-name", form).value);
-      success.hidden = false;
-      form.reset();
-      success.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast("Mensagem enviada! Responderemos em até 1 dia útil.");
+      const name = firstName($("#contact-name", form).value);
+      flash(`Mensagem enviada, ${name}! Responderemos em até 1 dia útil.`);
+      window.location.href = "index.html";
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * Botões "Voltar"
+   * Voltam para a página anterior do site; se a pessoa chegou por um link
+   * externo ou abriu a página direto, seguem o href (destino padrão).
+   * ------------------------------------------------------------------ */
+  function initBackLinks() {
+    $$("[data-back]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        let cameFromSite = false;
+        try {
+          cameFromSite = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
+        } catch (error) {
+          cameFromSite = false;
+        }
+        if (cameFromSite && window.history.length > 1) {
+          event.preventDefault();
+          window.history.back();
+        }
+      });
     });
   }
 
@@ -1494,6 +1514,7 @@
     initAccount();
     initContact();
     initPartner();
+    initBackLinks();
     showFlash();
   }
 

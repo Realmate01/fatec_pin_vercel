@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
-  <script src="../scripts/script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -38,6 +38,7 @@
   </header>
 
   <main class="contact-page">
+    <div class="page-back"><a class="back-link" href="index.html" data-back><span aria-hidden="true">←</span> Voltar</a></div>
     <section class="contact-hero">
       <p class="eyebrow">ESTAMOS AQUI PARA VOCÊ</p>
       <h1>Vamos conversar<span>?</span></h1>
@@ -75,10 +76,6 @@
         <p class="eyebrow">ENVIE SUA MENSAGEM</p>
         <h2 id="contact-form-title">Conta pra gente.</h2>
         <p>Preencha os campos abaixo e retornaremos assim que possível.</p>
-        <div class="form-success" data-form-success role="status" hidden>
-          <span aria-hidden="true">✓</span>
-          <p><strong>Mensagem enviada, <span data-success-name></span>!</strong> Recebemos seu contato e vamos responder em até 1 dia útil no e-mail informado.</p>
-        </div>
         <form class="contact-form" data-contact-form novalidate>
           <div class="contact-field-row">
             <div><label class="field-label" for="contact-name">Seu nome</label><input id="contact-name" type="text" placeholder="Como podemos te chamar?" autocomplete="name" required data-error="Conta pra gente como podemos te chamar."></div>
